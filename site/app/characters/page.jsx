@@ -1,3 +1,4 @@
+import { share } from '@/lib/share';
 import { Room } from '@/components/site'; import { Cut, Art } from '@/components/bits'; import { characters } from '@/lib/store';
-export const metadata = { title: 'Characters', description: 'Character designs by Cassandra Mark: poses, expressions, hair and palettes.', alternates: { canonical: '/characters' } };
+export const metadata = share({ title: 'Characters', description: 'Character designs by Cassandra Mark: poses, expressions, hair and palettes.', path: '/characters' });
 export default async function Page() { const c = await characters(); return <Room at="/characters" color="#6C86AE"><div className="head"><Cut>Character laboratory</Cut><p>Change their hair, take their colours, learn what they are hiding.</p></div><ul className="cast large">{c.map((x) => <li key={x.slug}><a href={`/characters/${x.slug}`}><Art m={(x.views?.find((v) => v.kind === 'Expression') || x.views?.[0])?.media} alt="" eager sizes="(max-width:700px) 92vw, 460px" /><strong>{x.name}</strong><span>{x.line}</span></a></li>)}</ul></Room>; }

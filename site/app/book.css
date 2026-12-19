@@ -1,4 +1,4 @@
-:root{--ground:#2B1030;--step:115lvh}html{color:var(--paper);scrollbar-color:var(--paper) transparent}body{overscroll-behavior-y:none}
+:root{--step:115lvh}html{color:var(--paper);scrollbar-color:var(--paper) transparent}body{overscroll-behavior-y:none}
 #stage,#hud,#hello{display:none}
 .book #stage{display:block;position:fixed;inset:0;height:100lvh;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
 .ready.book #stage{opacity:1}#stage.held{cursor:grabbing}#stage canvas{display:block;width:100%;height:100%}
@@ -12,7 +12,7 @@
 .ready.book[data-at=cover] #hello{opacity:1;visibility:visible}.book:not([data-at=cover]) #hello{transform:translateX(-24px)}
 #hello p{margin:0 0 22px;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.35;text-wrap:balance}
 /* semantic copy: for screen readers in book mode, the whole experience in plain mode */
-.book main.copy{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal}
+.book main.copy{contain:strict;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal}
 #track{display:none}.book #track{display:block}
 html:not(.book) main.copy{max-width:860px;margin:auto;padding:6vh 24px 12vh}
 @media (max-aspect-ratio:95/100){.book #hello{display:none}.book{--step:88lvh}#name{display:none}}

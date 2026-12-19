@@ -1,4 +1,5 @@
+import { share } from '@/lib/share';
 import { Room } from '@/components/site'; import { Cut } from '@/components/bits'; import Form from '@/components/CommissionForm'; import { settings, artworks } from '@/lib/store'; import { AVAIL } from '@/lib/look';
-export const metadata = { title: 'Commission me', description: 'Send Cassandra Mark a brief.', alternates: { canonical: '/commission' } };
+export const metadata = share({ title: 'Commission me', description: 'Send Cassandra Mark a brief.', path: '/commission' });
 export default async function Page({ searchParams }) { const q = await searchParams, s = await settings(), services = s.services || [], all = await artworks(), a = all.find((x) => x.id === q.about);
   return <Room at="/hire" color="#E8384F" className="commission"><div className="head"><Cut>Tell me what you are making.</Cut><p className="lead">{AVAIL[s.availability] || AVAIL.ask}{s.availabilityNote && `. ${s.availabilityNote}`}</p></div><Form services={services.map((x) => ({ ...x, art: all.find((y) => y.id === x.example) }))} initial={services.some((x) => x.name === q.service) ? q.service : ''} email={s.email} about={a?.title} aboutArt={a} /></Room>; }

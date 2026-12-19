@@ -1,5 +1,6 @@
+import { share } from '@/lib/share';
 import { Room } from '@/components/site'; import { Cut, Art } from '@/components/bits'; import { artworks, settings } from '@/lib/store'; import { AVAIL } from '@/lib/look';
-export const metadata = { title: 'Hire me', description: 'Commission Cassandra Mark for comics, character design, covers, visual development and illustration.', alternates: { canonical: '/hire' } };
+export const metadata = share({ title: 'Hire me', description: 'Commission Cassandra Mark for comics, character design, covers, visual development and illustration.', path: '/hire' });
 export default async function Page() { const s = await settings(), a = await artworks();
   return <Room at="/hire" color="#E39A4B"><div className="head"><Cut>What are you making?</Cut><p className="lead">{AVAIL[s.availability] || AVAIL.ask}{s.availabilityNote && `. ${s.availabilityNote}`}</p></div>
     <ul className="jobs">{(s.services || []).map((x) => { const e = a.find((y) => y.id === x.example); return <li key={x.name}><div><h2 className="plain">{x.name}</h2><p>{x.line}</p><p><strong>Send me:</strong> {x.send}</p><a className="btn" href={`/commission?service=${encodeURIComponent(x.name)}`}>Start a brief<span className="sr"> for {x.name}</span></a></div>{e && <a className="eg" href={`/work/${e.id}`}><Art m={e.media} alt={e.alt} sizes="(max-width:700px) 92vw, 420px" /><span className="cap">{e.title}</span></a>}</li>; })}</ul></Room>; }

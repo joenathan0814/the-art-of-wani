@@ -1,5 +1,6 @@
+import { share, cardFor } from '@/lib/share';
 import { notFound } from 'next/navigation'; import { Room } from '@/components/site'; import { Cut, Art, Paras } from '@/components/bits'; import { journal, artworks } from '@/lib/store'; import { day } from '@/lib/look';
 const get = async (params) => { const { slug } = await params; return (await journal()).find((x) => x.slug === slug) || notFound(); };
-export async function generateMetadata({ params }) { const p = await get(params); return { title: p.title, description: p.body.slice(0, 150), alternates: { canonical: `/journal/${p.slug}` } }; }
+export async function generateMetadata({ params }) { const p = await get(params), m = p.media || (await artworks()).find((x) => x.id === p.artwork)?.media; return share({ title: p.title, description: p.body.replace(/\s+/g, ' ').slice(0, 150), path: `/journal/${p.slug}`, card: cardFor(m), alt: p.title }); }
 export default async function Page({ params }) { const p = await get(params), w = (await artworks()).find((x) => x.id === p.artwork), m = p.media || w?.media;
   return <Room at="/journal" color="#A78BFA"><div className="head"><Cut>{p.title}</Cut><time dateTime={p.date}>{day(p.date)}</time></div><article className="paper entry"><div><Paras text={p.body} /></div>{m && <Art m={m} alt={p.media ? '' : w.alt} sizes="(max-width:700px) 92vw, 420px" />}</article><p className="onward"><a href="/journal">All entries</a></p></Room>; }

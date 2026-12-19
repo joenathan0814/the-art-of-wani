@@ -37,6 +37,10 @@ Set before building:
 
 Use HTTPS. Briefs arrive in the studio inbox only; no email is sent.
 
+## Link previews
+
+`public/share.jpg` is the card shown when the site is shared. Each artwork, project, character and journal entry gets its own card from `/card/...`, made from its picture. Previews only appear once the site is on a public address, because X and WhatsApp fetch the picture themselves. Both remember old cards for a while after a change.
+
 ## What is fixed and what is editable
 
 The book's "Two paintings" spread shows the first two artworks marked "Show in the book". The other book pages, and the text on the About and Worlds pages, are composed by hand in code.

@@ -292,7 +292,7 @@ export class Book {
     const c = this.p, all = this.sheets.length * (this.single ? 1.25 : 2) * this.th * this.th * this.aspect * 5.33 < 130e6; // small enough: keep the whole book ready
     if (!all) this.sheets.forEach((s) => { if (Math.abs(s.i + 0.5 - c) > 4.6) this.drop(s); });
     const todo = this.sheets.filter((s) => !(s.tex.front && s.tex.back) && (all || Math.abs(s.i + 0.5 - c) <= 3.6)).sort((a, b) => Math.abs(a.i + 0.5 - c) - Math.abs(b.i + 0.5 - c));
-    todo.slice(0, budget).forEach((s) => this.load(s, true));
+    todo.slice(0, budget).forEach((s) => this.load(s, true)); if (budget) this.gl.flush(); // let the GPU take each page now, not all at once on the first turn
     return todo.length > 0;
   }
 

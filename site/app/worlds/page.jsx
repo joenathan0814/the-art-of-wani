@@ -1,5 +1,6 @@
+import { share } from '@/lib/share';
 import { notFound } from 'next/navigation'; import { Room } from '@/components/site'; import { Cut, Art } from '@/components/bits'; import Project from '@/components/Project'; import { projects, characters } from '@/lib/store';
-export const metadata = { title: 'Journey to Eluigwe', description: 'World-building for a fantasy kingdom where twins are forbidden: its people, cloth, coral and houses.', alternates: { canonical: '/worlds' } };
+export const metadata = share({ title: 'Journey to Eluigwe', description: 'World-building for a fantasy kingdom where twins are forbidden: its people, cloth, coral and houses.', path: '/worlds', card: '/card/kosi-sheet.jpg', alt: 'Character sheet for Kosi, princess of Ala-Eze' });
 const one = (base, w, h) => ({ base, w, h, sizes: [w] });
 export default async function Worlds() { const p = (await projects()).find((x) => x.slug === 'journey-to-eluigwe'); if (!p) notFound(); const kosi = (await characters()).find((c) => c.slug === 'kosi');
   return <Room at="/worlds" color="#F2AE30"><Project p={p}><div className="worldgrid"><div>

@@ -1,6 +1,5 @@
 import BookStage from '@/components/BookStage'; import { Cut, Art } from '@/components/bits'; import { ROOMS } from '@/components/site'; import { artworks, settings } from '@/lib/store'; import { src, SITE } from '@/lib/look'; import './book.css';
 const B = (f) => `/book/${f}.webp`;
-export const metadata = { alternates: { canonical: '/' } };
 export default async function Home() {
   const all = await artworks(), s = await settings(), by = (id) => all.find((a) => a.id === id);
   const feats = [...all.filter((a) => a.featured), ...all.filter((a) => !a.featured && a.stage !== 'process')].slice(0, 2);

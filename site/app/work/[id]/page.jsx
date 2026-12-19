@@ -1,6 +1,7 @@
+import { share, cardFor } from '@/lib/share';
 import { notFound } from 'next/navigation'; import { Room } from '@/components/site'; import { Cut, Arrow } from '@/components/bits'; import Zoom from '@/components/Zoom'; import { artworks, projects } from '@/lib/store'; import { src, SITE } from '@/lib/look';
 const get = async (params) => { const { id } = await params, all = await artworks(), i = all.findIndex((a) => a.id === id); if (i < 0) notFound(); return { a: all[i], prev: all[(i + all.length - 1) % all.length], next: all[(i + 1) % all.length] }; };
-export async function generateMetadata({ params }) { const { a } = await get(params); return { title: a.title, description: a.alt, alternates: { canonical: `/work/${a.id}` }, openGraph: { title: a.title, images: [{ url: src(a.media, 1000), alt: a.alt }] } }; }
+export async function generateMetadata({ params }) { const { a } = await get(params); return share({ title: a.title, description: a.caption || a.alt, path: `/work/${a.id}`, card: cardFor(a.media), alt: a.alt }); }
 export default async function Piece({ params }) { const { a, prev, next } = await get(params), p = (await projects()).find((x) => x.slug === a.project);
   const ld = { '@context': 'https://schema.org', '@type': 'VisualArtwork', name: a.title, description: a.alt, image: SITE + src(a.media, 1000), creator: { '@type': 'Person', name: 'Cassandra Mark' } };
   return <Room at="/work" color={a.table} className="piece"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />

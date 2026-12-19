@@ -1,4 +1,5 @@
+import { share } from '@/lib/share';
 import { Room } from '@/components/site'; import { Cut, Art, Paras } from '@/components/bits'; import { journal, artworks } from '@/lib/store'; import { day } from '@/lib/look';
-export const metadata = { title: 'Studio journal', description: 'Notes from Cassandra Mark’s studio.', alternates: { canonical: '/journal' } };
+export const metadata = share({ title: 'Studio journal', description: 'Notes from Cassandra Mark’s studio.', path: '/journal' });
 export default async function Page() { const j = await journal(), a = await artworks();
   return <Room at="/journal" color="#A78BFA"><div className="head"><Cut>Studio journal</Cut></div>{j.length ? j.map((p) => { const im = p.media || a.find((x) => x.id === p.artwork)?.media; return <article key={p.slug} className="paper entry">{im && <Art m={im} alt="" sizes="(max-width:700px) 92vw, 380px" />}<div><h2 className="plain"><a href={`/journal/${p.slug}`}>{p.title}</a></h2><time dateTime={p.date}>{day(p.date)}</time><Paras text={p.body.split(/\n\s*\n/)[0]} /></div></article>; }) : <p className="lead">Nothing written yet. The drawings are doing the talking.</p>}</Room>; }

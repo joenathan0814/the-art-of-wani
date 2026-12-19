@@ -72,7 +72,7 @@ export async function start(sources, feats) {
     if (still) { p = Math.round(p); vel = 0; ov = 0; aim = null; }
     tune(dt, still);
     book.update(p, ov); book.render();
-    const s = at(); if (s !== shown) { shown = s; num.textContent = `${s + 1}/${last + 1}`; name.textContent = stops[s][0]; const d = stops[s][2]; door.hidden = !d; if (d) { door.href = d[0]; door.querySelector('span').textContent = d[1]; } if (ready) History.prototype.replaceState.call(history, history.state, '', s ? `#page-${s + 1}` : location.pathname); [...nav.querySelectorAll('button')].forEach((b, i) => b.toggleAttribute('aria-current', i === s)); $('#prev').disabled = s === 0; $('#next').disabled = s === last; root.dataset.at = s === 0 ? 'cover' : s === last ? 'end' : 'mid'; root.style.setProperty('--ground', stops[s][1]); }
+    const s = at(); if (s !== shown) { shown = s; num.textContent = `${s + 1}/${last + 1}`; name.textContent = stops[s][0]; const d = stops[s][2]; door.hidden = !d; if (d) { door.href = d[0]; door.querySelector('span').textContent = d[1]; } if (ready) History.prototype.replaceState.call(history, history.state, '', s ? `#page-${s + 1}` : location.pathname); [...nav.querySelectorAll('button')].forEach((b, i) => b.toggleAttribute('aria-current', i === s)); $('#prev').disabled = s === 0; $('#next').disabled = s === last; const where = s === 0 ? 'cover' : s === last ? 'end' : 'mid'; if (root.dataset.at !== where) root.dataset.at = where; }
     if (!still) wake(); else idlePrepare();
   }
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
