@@ -6,7 +6,11 @@ export default async function Home() {
   const sources = { masks: B('crimson-masks'), coral: B('coral-earring'), kosi: B('kosi-sheet'), oldman: B('old-man'), turban: B('red-turban'), sword: B('tatashe-sword'), weeping: B('weeping-girl'), process: B('process-masked-figure'), seal: B('seal'), ...Object.fromEntries(feats.map((a, i) => [`feat${i}`, src(a.media, 1400)])) };
   const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Cassandra Mark', alternateName: 'Cass Senpai Wani', url: SITE, jobTitle: 'Mangaka, illustrator and visual development artist', sameAs: [s.instagram, s.x, s.linktree].filter(Boolean) };
   const Fig = ({ id }) => { const a = by(id); return a ? <figure><a href={`/work/${id}`}><Art m={a.media} alt={a.alt} sizes="(max-width:900px) 92vw, 860px" /></a><figcaption>{a.title}</figcaption></figure> : null; };
-  return <><script dangerouslySetInnerHTML={{ __html: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.hash!=='#plain'&&window.WebGLRenderingContext)document.documentElement.classList.add('book')}catch(e){}` }} />
+  return <>
+    {/* The cover cannot show without these, so ask for them before any script runs. */}
+    {['crimson-masks', 'seal'].map((f) => <link key={f} rel="preload" as="image" href={B(f)} fetchPriority="high" />)}
+    {['gasoek-one-latin-400-normal', 'brygada-1918-latin-400-normal', 'brygada-1918-latin-700-normal', 'brygada-1918-latin-400-italic', 'caveat-brush-latin-400-normal'].map((f) => <link key={f} rel="preload" as="font" type="font/woff2" href={`/fonts/${f}.woff2`} crossOrigin="anonymous" />)}
+    <script dangerouslySetInnerHTML={{ __html: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.hash!=='#plain'&&window.WebGLRenderingContext)document.documentElement.classList.add('book')}catch(e){}` }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
     <div id="stage" aria-hidden="true"><canvas /></div>
     <div id="hello"><p>Scroll to open the book. Or take a page by the corner and turn it yourself.</p><div className="ctas"><button id="open" className="btn" type="button">Open the book</button><a className="btn line" href="/work">Explore my work</a><a className="btn line" href="/commission">Commission me</a></div></div>

@@ -33,10 +33,10 @@ export async function start(sources, feats) {
     const stopsNow = single ? singleStops : spreadStops, names = stopsNow.map((s) => s[0]);
     book && book.gl.getExtension('WEBGL_lose_context')?.loseContext();
     let cv = canvas; if (book) { cv = document.createElement('canvas'); $('#stage canvas').replaceWith(cv); }
-    try { book = new Book(cv, { sheets: single ? singleSheets : spreads, grounds: (single ? [...singleStops, singleStops.at(-1)] : spreadStops).map((s) => s[1]), single, aspect: single ? 0.64 : 0.7, dprCap: single ? 2 : 2, margins: single ? [0.06, 0.17] : [0.07, 0.095], rise: 0.034 }); }
+    try { book = new Book(cv, { sheets: single ? singleSheets : spreads, grounds: (single ? [...singleStops, singleStops.at(-1)] : spreadStops).map((s) => s[1]), single, aspect: single ? 0.64 : 0.7, dprCap: single ? 2 : 2, margins: single ? [0.06, 0.06] : [0.07, 0.095], rise: single ? 0 : 0.034, foot: single ? 152 : 0 }); }
     catch (e) { console.error(e); return plain('webgl error'); }
     cv.addEventListener('webglcontextlost', (e) => { if (cv.isConnected) { e.preventDefault(); plain('context lost'); } });
-    last = single ? singleSheets.length - 1 : spreads.length; stops = stopsNow; book.ink = ink; book.waiting = waiting;
+    last = single ? singleSheets.length - 1 : spreads.length; stops = stopsNow; book.ink = ink; book.waiting = true; book.rehearse(); book.waiting = waiting;
     track.style.height = `calc(${last} * var(--step) + 100lvh)`;
     nav.innerHTML = ''; names.forEach((n, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => { $('#contents').hidePopover?.(); go(i, Math.abs(i - at()) < 4); }; li.append(b); nav.append(li); });
     shown = -1;
@@ -76,7 +76,7 @@ export async function start(sources, feats) {
     if (!still) wake(); else idlePrepare();
   }
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  const idlePrepare = () => (window.requestIdleCallback || ((f) => setTimeout(f, 60)))(() => { if (raf || waiting) return; const more = book.prepare(1); if (more) idlePrepare(); });
+  const idlePrepare = () => (window.requestIdleCallback || ((f) => setTimeout(f, 60)))(() => { if (raf || waiting) return; const more = book.prepare(1); if (more) { const b = book; b.landed().then(() => b === book && idlePrepare()); } });
   // If this device cannot hold its frame rate, soften only the moving frames; a page at rest is always full resolution.
   let slow = 0, scale = 1;
   function tune(dt, still) {

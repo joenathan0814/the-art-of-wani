@@ -192,14 +192,14 @@ class Sheet {
 
 /** The stack of unseen pages. Its slanted fore-edge widens on whichever side holds more of them. */
 class Block {
-  constructor(gl, side, w) {
+  constructor(gl, side, w, shared) {
     this.side = side; this.w = w;
     this.geo = new Geometry(gl, {
       position: { size: 3, data: (this.pos = new Float32Array(8 * 3)), usage: gl.DYNAMIC_DRAW }, normal: { size: 3, data: new Float32Array(24) },
       uv: { size: 2, data: new Float32Array([0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0]) }, shade: { size: 3, data: new Float32Array(24).fill(1) },
       index: { data: new Uint16Array([0, 1, 2, 1, 3, 2, 4, 5, 6, 5, 7, 6]) },
     });
-    this.mesh = new Mesh(gl, { geometry: this.geo, program: new Program(gl, { vertex: PAGE_VS, fragment: BLOCK_FS, cullFace: false, uniforms: { uEdge: { value: hex('#efe4cd') } } }) });
+    this.mesh = new Mesh(gl, { geometry: this.geo, program: shared });
   }
   set(top, bottom) {
     const d = top - bottom; this.mesh.visible = d > 0.003;
@@ -216,8 +216,8 @@ class Block {
  * grounds: one colour per resting state (sheets.length + 1)
  */
 export class Book {
-  constructor(canvas, { sheets, grounds, aspect = 0.7, single = false, texH, dprCap = 2, boardEdge = '#7c1428', margins = [0.06, 0.06], rise = 0 }) {
-    Object.assign(this, { canvas, defs: sheets, aspect, single, texH, dprCap, margins, rise });
+  constructor(canvas, { sheets, grounds, aspect = 0.7, single = false, texH, dprCap = 2, boardEdge = '#7c1428', margins = [0.06, 0.06], rise = 0, foot = 0 }) {
+    Object.assign(this, { canvas, defs: sheets, aspect, single, texH, dprCap, margins, rise, foot });
     this.grounds = grounds.map(hex);
     this.renderer = new Renderer({ canvas, antialias: true, alpha: false, dpr: Math.min(dprCap, devicePixelRatio || 1), powerPreference: 'high-performance' });
     const gl = (this.gl = this.renderer.gl);
@@ -231,7 +231,8 @@ export class Book {
       s.mesh.setParent(this.book); s.tex = {};
       return s;
     });
-    this.blocks = [new Block(gl, 1, aspect), new Block(gl, -1, aspect)];
+    const edge = new Program(gl, { vertex: PAGE_VS, fragment: BLOCK_FS, cullFace: false, uniforms: { uEdge: { value: hex('#efe4cd') } } });
+    this.blocks = [new Block(gl, 1, aspect, edge), new Block(gl, -1, aspect, edge)];
     this.blocks.forEach((b) => b.mesh.setParent(this.book));
     this.ground = new Mesh(gl, {
       geometry: new Plane(gl, { width: 12, height: 12 }),
@@ -247,11 +248,12 @@ export class Book {
     this.renderer.dpr = Math.min(this.dprCap, devicePixelRatio || 1);
     this.renderer.setSize(w, h);
     this.vw = w; this.vh = h;
-    const needW = (this.single ? this.aspect : this.aspect * 2) * (1 + this.margins[0] * 2), needH = 1 + this.margins[1] * 2;
+    const needW = (this.single ? this.aspect : this.aspect * 2) * (1 + this.margins[0] * 2), needH = this.foot ? Math.max(1 + this.margins[1] * 2, (1.032 * h) / (h - this.foot - 18)) : 1 + this.margins[1] * 2; // foot: pixels kept clear for the controls
     const tan = Math.tan((17 * Math.PI) / 360);
     this.dist = Math.max(needH / (2 * tan), needW / (2 * tan * (w / h)));
     this.camera.perspective({ aspect: w / h });
     this.unit = h / (2 * tan * this.dist); // css px per page height
+    if (this.foot) this.rise = Math.max(0, 0.516 - (h / 2 - this.foot) / this.unit);
     this.ground.program.uniforms.uPx.value = 1 / (this.unit * this.renderer.dpr);
     const want = Math.ceil((this.unit * this.renderer.dpr) / 128) * 128;
     const th = this.texH || Math.min(2048, Math.max(1024, want));
@@ -343,6 +345,14 @@ export class Book {
     this.camera.position.set(Math.sin(yaw) * d, -Math.sin(tilt) * d - this.rise, Math.cos(tilt) * d + 0.0);
     this.camera.up.set(0, 1, 0); this.camera.lookAt([0, -this.rise, 0]);
     this.air = air;
+  }
+  /** Turn one page while nobody is looking, so the graphics card has met every kind of surface before the reader does. */
+  rehearse() { for (const v of [0, 0.02, 0.5, 1, 1.5]) { this.update(v); this.render(); } this.update(this.p = 0); }
+  /** Resolves once the card has really finished with what it was given. */
+  landed() {
+    const gl = this.gl; if (!gl.fenceSync) return new Promise((r) => setTimeout(r, 30));
+    const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
+    return new Promise((r) => { const look = () => { const s = gl.isContextLost() ? gl.CONDITION_SATISFIED : gl.clientWaitSync(f, 0, 0); if (s === gl.TIMEOUT_EXPIRED) setTimeout(look, 12); else { gl.deleteSync(f); r(); } }; setTimeout(look, 4); });
   }
   set ink(v) { this.sheets[0].program.uniforms.uInk.value = v; }
   render() {
