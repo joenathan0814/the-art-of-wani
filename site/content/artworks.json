@@ -1,0 +1,326 @@
+[
+ {
+  "id": "crimson-masks",
+  "title": "Crimson masks",
+  "project": "",
+  "category": "Cover art",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#5A0D20",
+  "featured": false,
+  "published": true,
+  "alt": "A woman in a pale robe kneels holding pink blossoms while many hands reach around her and three masks hang above, framed by crimson curtains and falling petals.",
+  "order": 1,
+  "media": {
+   "base": "crimson-masks",
+   "w": 765,
+   "h": 1200,
+   "sizes": [
+    480,
+    765
+   ]
+  }
+ },
+ {
+  "id": "coral-earring",
+  "title": "The girl with the coral earring",
+  "project": "art-prints",
+  "category": "Illustration",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#2F8F74",
+  "featured": false,
+  "published": true,
+  "alt": "A woman looks over her shoulder in a green headwrap, fine lines across her face, red coral at her ear and neck.",
+  "order": 2,
+  "media": {
+   "base": "coral-earring",
+   "w": 952,
+   "h": 1200,
+   "sizes": [
+    480,
+    952
+   ]
+  }
+ },
+ {
+  "id": "tatashe-sword",
+  "title": "Tatashe",
+  "project": "tatashe",
+  "category": "Character design",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#A78BFA",
+  "featured": false,
+  "published": true,
+  "alt": "Tatashe crouches with a grin, red petal-shaped hair over her eyes, leaning on an ornate golden skull-hilted sword under a violet sky.",
+  "order": 3,
+  "media": {
+   "base": "tatashe-sword",
+   "w": 1080,
+   "h": 1080,
+   "sizes": [
+    480,
+    960,
+    1080
+   ]
+  }
+ },
+ {
+  "id": "red-turban",
+  "title": "Red turban",
+  "project": "",
+  "category": "Illustration",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#E39A4B",
+  "featured": false,
+  "published": true,
+  "alt": "Front-facing portrait of a woman in a red beaded turban with a gold jewel, gold earrings and a steady gaze.",
+  "order": 4,
+  "media": {
+   "base": "red-turban",
+   "w": 1200,
+   "h": 1153,
+   "sizes": [
+    480,
+    960,
+    1200
+   ]
+  }
+ },
+ {
+  "id": "virgin-and-child",
+  "title": "The Virgin & child",
+  "project": "art-prints",
+  "category": "Illustration",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#2F8F74",
+  "featured": true,
+  "published": true,
+  "alt": "A woman in a purple headwrap and gold jewellery holds a baby with coral bracelets, while a small masked figure in raffia stands before them.",
+  "order": 5,
+  "media": {
+   "base": "virgin-and-child",
+   "w": 909,
+   "h": 1200,
+   "sizes": [
+    480,
+    909
+   ]
+  }
+ },
+ {
+  "id": "silver-braids",
+  "title": "Silver braids",
+  "project": "",
+  "category": "Cover art",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#A78BFA",
+  "featured": true,
+  "published": true,
+  "alt": "A woman in denim walks barefoot towards us, silver braids floating, between two blindfolded guards who raise a shining star over pink clouds of skulls.",
+  "order": 6,
+  "media": {
+   "base": "silver-braids",
+   "w": 849,
+   "h": 1199,
+   "sizes": [
+    480,
+    849
+   ]
+  }
+ },
+ {
+  "id": "weeping-girl",
+  "title": "Weeping girl",
+  "project": "tatashe",
+  "category": "Illustration",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#A78BFA",
+  "featured": false,
+  "published": true,
+  "alt": "A girl with long indigo hair cries with her eyes closed as hands reach for her face. One of her own hands is bone.",
+  "order": 7,
+  "media": {
+   "base": "weeping-girl",
+   "w": 765,
+   "h": 1200,
+   "sizes": [
+    480,
+    765
+   ]
+  }
+ },
+ {
+  "id": "spoon-fighter",
+  "title": "The spoon fighter",
+  "project": "",
+  "category": "Character design",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#6C86AE",
+  "featured": false,
+  "published": true,
+  "alt": "A fighter with a storm of dark red hair and a fist of fire swings a long spoon as bricks and smoke fly past her.",
+  "order": 8,
+  "media": {
+   "base": "spoon-fighter",
+   "w": 765,
+   "h": 1200,
+   "sizes": [
+    480,
+    765
+   ]
+  }
+ },
+ {
+  "id": "red-veil",
+  "title": "Red veil",
+  "project": "",
+  "category": "Illustration",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#6C86AE",
+  "featured": false,
+  "published": true,
+  "alt": "A woman in a red veil and gold cowries looks up into a bright sky from behind tiled rooftops and a giant red flower.",
+  "order": 9,
+  "media": {
+   "base": "red-veil",
+   "w": 696,
+   "h": 1200,
+   "sizes": [
+    480,
+    696
+   ]
+  }
+ },
+ {
+  "id": "old-man",
+  "title": "Portrait of an old man",
+  "project": "",
+  "category": "Illustration",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#2B1030",
+  "featured": false,
+  "published": true,
+  "alt": "Painted portrait of an elderly man with wild white hair against black.",
+  "order": 10,
+  "media": {
+   "base": "old-man",
+   "w": 828,
+   "h": 765,
+   "sizes": [
+    480,
+    828
+   ]
+  }
+ },
+ {
+  "id": "kosi-sheet",
+  "title": "Kosi, character sheet",
+  "project": "journey-to-eluigwe",
+  "category": "Character design",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#6C86AE",
+  "featured": false,
+  "published": true,
+  "alt": "Character sheet for Kosi: a full-length figure, a smiling close-up and a worried pencil sketch. Big black hair with one cream streak, pale patches on her skin.",
+  "order": 11,
+  "media": {
+   "base": "kosi-sheet",
+   "w": 978,
+   "h": 1080,
+   "sizes": [
+    480,
+    978
+   ]
+  }
+ },
+ {
+  "id": "four-hairstyles",
+  "title": "Four hairstyles",
+  "project": "",
+  "category": "Character design",
+  "stage": "finished",
+  "caption": "",
+  "credit": "",
+  "table": "#E39A4B",
+  "featured": false,
+  "published": true,
+  "alt": "The same young woman drawn four times with different hair: short locs, long beaded braids, gold-laced buns and wrapped dreadlocks.",
+  "order": 12,
+  "media": {
+   "base": "four-hairstyles",
+   "w": 1200,
+   "h": 1200,
+   "sizes": [
+    480,
+    960,
+    1200
+   ]
+  }
+ },
+ {
+  "id": "masked-figure",
+  "title": "Masked figure",
+  "project": "",
+  "category": "Work in progress",
+  "stage": "process",
+  "caption": "Unfinished. Photographed on the drawing screen.",
+  "credit": "",
+  "table": "#2F8F74",
+  "featured": false,
+  "published": true,
+  "alt": "Unfinished painting of a standing figure in an orange mask, teal hat and pearl armour, with white curls of hair.",
+  "order": 13,
+  "media": {
+   "base": "masked-figure",
+   "w": 599,
+   "h": 984,
+   "sizes": [
+    480,
+    599
+   ]
+  }
+ },
+ {
+  "id": "necklace-portrait",
+  "title": "Portrait with gold chains",
+  "project": "",
+  "category": "Work in progress",
+  "stage": "process",
+  "caption": "Unfinished. Photographed on the drawing screen.",
+  "credit": "",
+  "table": "#4A1840",
+  "featured": false,
+  "published": true,
+  "alt": "Unfinished portrait of a woman with swept grey hair, pearl earrings and long gold chains.",
+  "order": 14,
+  "media": {
+   "base": "necklace-portrait",
+   "w": 317,
+   "h": 540,
+   "sizes": [
+    317
+   ]
+  }
+ }
+]

@@ -1,0 +1,568 @@
+{
+ "artist": "Cassandra Mark",
+ "compiled": "2026-12-19",
+ "counts": {
+  "ready": 13,
+  "confirm": 1,
+  "credit": 1,
+  "hold": 7
+ },
+ "artworks": [
+  {
+   "id": "crimson-masks",
+   "title": "Crimson masks",
+   "titleSource": "working",
+   "project": "Personal work",
+   "category": "Cover art",
+   "stage": "finished",
+   "sections": [
+    "Opening",
+    "Gallery"
+   ],
+   "homepage": true,
+   "status": "ready",
+   "note": "The book’s cover. Curtains, masks and reaching hands: the image already behaves like an opening night.",
+   "width": 765,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 177,
+   "original": "Other Works/HZ0NUQ5WQAA5mqX.jpg",
+   "web": "assets/art/crimson-masks.webp"
+  },
+  {
+   "id": "coral-earring",
+   "title": "The girl with the coral earring",
+   "titleSource": "canva",
+   "project": "Art prints",
+   "category": "Illustration",
+   "stage": "finished",
+   "sections": [
+    "Opening",
+    "Gallery"
+   ],
+   "homepage": true,
+   "status": "ready",
+   "note": "First full page after the title. Shown uncropped; the dark ground extends to meet the trim.",
+   "width": 952,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 204,
+   "original": "Other Works/HZ0NRnMWAAAeOlc.jpg",
+   "web": "assets/art/coral-earring.webp"
+  },
+  {
+   "id": "red-turban",
+   "title": "Red turban",
+   "titleSource": "working",
+   "project": "Personal work",
+   "category": "Illustration",
+   "stage": "finished",
+   "sections": [
+    "Gallery"
+   ],
+   "homepage": true,
+   "status": "ready",
+   "note": "The strongest direct gaze in the set. Carries her red seal.",
+   "width": 1200,
+   "height": 1153,
+   "format": "JPEG",
+   "kb": 318,
+   "original": "Other Works/HZ0NVU2XUAAIevx.jpg",
+   "web": "assets/art/red-turban.webp"
+  },
+  {
+   "id": "virgin-and-child",
+   "title": "The Virgin & child",
+   "titleSource": "canva",
+   "project": "Art prints",
+   "category": "Illustration",
+   "stage": "finished",
+   "sections": [
+    "Gallery"
+   ],
+   "homepage": false,
+   "status": "ready",
+   "note": "Pairs with the coral earring as a spread: two European masterpieces retold.",
+   "width": 909,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 182,
+   "original": "Other Works/HZ0NTvRXYAAVsOg.jpg",
+   "web": "assets/art/virgin-and-child.webp"
+  },
+  {
+   "id": "silver-braids",
+   "title": "Silver braids",
+   "titleSource": "working",
+   "project": "Personal work",
+   "category": "Cover art",
+   "stage": "finished",
+   "sections": [
+    "Gallery"
+   ],
+   "homepage": false,
+   "status": "ready",
+   "note": "Symmetrical, poster-like. Good evidence for cover commissions.",
+   "width": 849,
+   "height": 1199,
+   "format": "JPEG",
+   "kb": 219,
+   "original": "Other Works/HZ0NTMQXsAEZeaT.jpg",
+   "web": "assets/art/silver-braids.webp"
+  },
+  {
+   "id": "red-veil",
+   "title": "Red veil",
+   "titleSource": "working",
+   "project": "Personal work",
+   "category": "Illustration",
+   "stage": "finished",
+   "sections": [
+    "Gallery"
+   ],
+   "homepage": false,
+   "status": "ready",
+   "note": "Narrow format. Needs a tall panel, never a crop.",
+   "width": 696,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 129,
+   "original": "Other Works/HZ0NSsdXwAACL4A.jpg",
+   "web": "assets/art/red-veil.webp"
+  },
+  {
+   "id": "old-man",
+   "title": "Portrait of an old man",
+   "titleSource": "working",
+   "project": "Personal work",
+   "category": "Illustration",
+   "stage": "finished",
+   "sections": [
+    "Gallery"
+   ],
+   "homepage": false,
+   "status": "ready",
+   "note": "Proves range beyond stylised work. Smallest file here, so keep it to half a page. If the sitter is a real person, say who.",
+   "width": 828,
+   "height": 765,
+   "format": "JPEG",
+   "kb": 59,
+   "original": "Other Works/HZ0NW5nXUAAkHaC.jpg",
+   "web": "assets/art/old-man.webp"
+  },
+  {
+   "id": "tatashe-sword",
+   "title": "Tatashe with the skull sword",
+   "titleSource": "working",
+   "project": "Tatashe",
+   "category": "Character design",
+   "stage": "finished",
+   "sections": [
+    "Characters",
+    "Gallery"
+   ],
+   "homepage": true,
+   "status": "ready",
+   "note": "Identified as Tatashe from the red petal hair in the Canva group image. Please confirm.",
+   "width": 1080,
+   "height": 1080,
+   "format": "JPEG",
+   "kb": 139,
+   "original": "Other Works/HZ0NYtiXIAAlrGr.jpg",
+   "web": "assets/art/tatashe-sword.webp"
+  },
+  {
+   "id": "weeping-girl",
+   "title": "Weeping girl",
+   "titleSource": "working",
+   "project": "Tatashe",
+   "category": "Illustration",
+   "stage": "finished",
+   "sections": [
+    "Characters",
+    "Gallery"
+   ],
+   "homepage": true,
+   "status": "ready",
+   "note": "Filed under Tatashe in the Canva portfolio. Needs the character’s name.",
+   "width": 765,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 148,
+   "original": "Other Works/HZ0NXW6XcAACKsA.jpg",
+   "web": "assets/art/weeping-girl.webp"
+  },
+  {
+   "id": "spoon-fighter",
+   "title": "The spoon fighter",
+   "titleSource": "working",
+   "project": "Tatashe (probable)",
+   "category": "Character design",
+   "stage": "finished",
+   "sections": [
+    "Characters",
+    "Gallery"
+   ],
+   "homepage": false,
+   "status": "confirm",
+   "note": "Spoon tattoo, hoops and red hair match the fighter in the printed comic. Confirm name and project.",
+   "width": 765,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 175,
+   "original": "Other Works/HZ0NV4aXUAAp-Ls.jpg",
+   "web": "assets/art/spoon-fighter.webp"
+  },
+  {
+   "id": "kosi-sheet",
+   "title": "Kosi character sheet",
+   "titleSource": "canva",
+   "project": "Journey to Eluigwe",
+   "category": "Character design",
+   "stage": "finished",
+   "sections": [
+    "Characters",
+    "Worlds",
+    "Sketchbook"
+   ],
+   "homepage": true,
+   "status": "ready",
+   "note": "The only Eluigwe file in the folder. Holds a full figure, a close-up and a pencil sketch, so it can drive a sketch-to-final comparison.",
+   "width": 978,
+   "height": 1080,
+   "format": "JPEG",
+   "kb": 189,
+   "original": "Other Works/kosi 01.jpg",
+   "web": "assets/art/kosi-sheet.webp"
+  },
+  {
+   "id": "four-hairstyles",
+   "title": "Four hairstyles",
+   "titleSource": "working",
+   "project": "Character studies",
+   "category": "Character design",
+   "stage": "finished",
+   "sections": [
+    "Characters"
+   ],
+   "homepage": false,
+   "status": "ready",
+   "note": "One face, four hairstyles: ready-made for the outfit switcher in the Character Laboratory. Also the source of the red seal used on the site.",
+   "width": 1200,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 112,
+   "original": "Other Works/HZ0NWZ8XgAAz9mL.jpg",
+   "web": "assets/art/four-hairstyles.webp"
+  },
+  {
+   "id": "process-masked-figure",
+   "title": "Masked figure, in progress",
+   "titleSource": "working",
+   "project": "Unfinished work",
+   "category": "Process",
+   "stage": "process",
+   "sections": [
+    "Sketchbook",
+    "Journal"
+   ],
+   "homepage": false,
+   "status": "ready",
+   "note": "Photo of her screen. Always crop to the canvas: the left side shows other artists’ images and photographs.",
+   "width": 900,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 156,
+   "original": "Other Works/process 02.jpg",
+   "web": "assets/art/process-masked-figure.webp"
+  },
+  {
+   "id": "process-portrait",
+   "title": "Portrait in progress",
+   "titleSource": "working",
+   "project": "Unfinished work",
+   "category": "Process",
+   "stage": "process",
+   "sections": [
+    "Sketchbook",
+    "About"
+   ],
+   "homepage": false,
+   "status": "ready",
+   "note": "Source of the “cursed with whimsy” quote. Crop out the reference photographs of real people.",
+   "width": 675,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 135,
+   "original": "Other Works/process 1.jpg",
+   "web": "assets/art/process-portrait.webp"
+  },
+  {
+   "id": "printed-comic-photo",
+   "title": "Printed comic in hand",
+   "titleSource": "working",
+   "project": "Tatashe (probable)",
+   "category": "Sequential pages",
+   "stage": "published",
+   "sections": [
+    "Journal"
+   ],
+   "homepage": false,
+   "status": "credit",
+   "note": "Proof of print. Published credits for Tatashe give interior art to Tobe Max Ezeogu, so name him beside it unless this is a later issue she drew.",
+   "width": 675,
+   "height": 1200,
+   "format": "JPEG",
+   "kb": 142,
+   "original": "Other Works/comic 01.jpg",
+   "web": "assets/art/printed-comic-photo.webp"
+  },
+  {
+   "id": "carryon-cover",
+   "title": "Carry On, anthology cover",
+   "titleSource": "published",
+   "project": "Carry On",
+   "category": "Cover art",
+   "stage": "published",
+   "sections": [],
+   "homepage": false,
+   "status": "hold",
+   "note": "The publisher credits this cover to Salim Busuru. It may only appear as a small, credited reference to the book.",
+   "width": 680,
+   "height": 1020,
+   "format": "AVIF",
+   "kb": 185,
+   "original": "Carry On - Collaborative Work/8ede1fcaadab182f03c85233c82433c9_original.avif",
+   "web": "assets/art/carryon-cover.webp"
+  },
+  {
+   "id": "carryon-hoodie-girl",
+   "title": "Girl in the hoodie",
+   "titleSource": "working",
+   "project": "Carry On",
+   "category": "Sequential pages",
+   "stage": "published",
+   "sections": [],
+   "homepage": false,
+   "status": "hold",
+   "note": "Not from The Orunmila Codex as shown in her portfolio.",
+   "width": 680,
+   "height": 1039,
+   "format": "AVIF",
+   "kb": 197,
+   "original": "Carry On - Collaborative Work/607c24dea9833e373a8794211158cd13_original.avif",
+   "web": "assets/art/carryon-hoodie-girl.webp"
+  },
+  {
+   "id": "carryon-neoreach",
+   "title": "Neoreach, in the rain",
+   "titleSource": "working",
+   "project": "Carry On",
+   "category": "Sequential pages",
+   "stage": "published",
+   "sections": [],
+   "homepage": false,
+   "status": "hold",
+   "note": "Not from The Orunmila Codex as shown in her portfolio.",
+   "width": 680,
+   "height": 1020,
+   "format": "AVIF",
+   "kb": 248,
+   "original": "Carry On - Collaborative Work/8b4ebd1b1191253429b7d44bd671af6a_original.avif",
+   "web": "assets/art/carryon-neoreach.webp"
+  },
+  {
+   "id": "carryon-fire-hair",
+   "title": "Fire hair",
+   "titleSource": "working",
+   "project": "Carry On",
+   "category": "Sequential pages",
+   "stage": "published",
+   "sections": [],
+   "homepage": false,
+   "status": "hold",
+   "note": "Not from The Orunmila Codex as shown in her portfolio.",
+   "width": 680,
+   "height": 1020,
+   "format": "AVIF",
+   "kb": 208,
+   "original": "Carry On - Collaborative Work/cedd5be41b57d303f9c8cd963b254ea4_original.avif",
+   "web": "assets/art/carryon-fire-hair.webp"
+  },
+  {
+   "id": "carryon-fireflies",
+   "title": "Fireflies",
+   "titleSource": "working",
+   "project": "Carry On",
+   "category": "Sequential pages",
+   "stage": "published",
+   "sections": [],
+   "homepage": false,
+   "status": "hold",
+   "note": "Not from The Orunmila Codex as shown in her portfolio.",
+   "width": 680,
+   "height": 1039,
+   "format": "AVIF",
+   "kb": 178,
+   "original": "Carry On - Collaborative Work/d5ed6187976d3b0e31037270003c9b86_original.avif",
+   "web": "assets/art/carryon-fireflies.webp"
+  },
+  {
+   "id": "carryon-snow-migrants",
+   "title": "Walkers in the snow",
+   "titleSource": "working",
+   "project": "Carry On",
+   "category": "Sequential pages",
+   "stage": "published",
+   "sections": [],
+   "homepage": false,
+   "status": "hold",
+   "note": "Not from The Orunmila Codex as shown in her portfolio.",
+   "width": 680,
+   "height": 1032,
+   "format": "AVIF",
+   "kb": 148,
+   "original": "Carry On - Collaborative Work/e87cfbf6a32e42710a355d59357837e2_original.avif",
+   "web": "assets/art/carryon-snow-migrants.webp"
+  },
+  {
+   "id": "carryon-storyboard",
+   "title": "Office storyboard",
+   "titleSource": "working",
+   "project": "Carry On",
+   "category": "Storyboard",
+   "stage": "process",
+   "sections": [],
+   "homepage": false,
+   "status": "hold",
+   "note": "Six blue-pencil panels. Not from The Orunmila Codex as shown in her portfolio.",
+   "width": 680,
+   "height": 1057,
+   "format": "AVIF",
+   "kb": 95,
+   "original": "Carry On - Collaborative Work/3e7be1832da7a941f1d9eb617d7f2221_original.avif",
+   "web": "assets/art/carryon-storyboard.webp"
+  }
+ ],
+ "canvaPages": [
+  {
+   "page": 1,
+   "project": "Title page",
+   "contents": "Glass fish kettle",
+   "sections": "Opening, Worlds",
+   "priority": "High"
+  },
+  {
+   "page": 2,
+   "project": "Journey to Eluigwe",
+   "contents": "Kosi: figure, bust, two expression sketches, story text",
+   "sections": "Characters, Worlds",
+   "priority": "Essential"
+  },
+  {
+   "page": 3,
+   "project": "Journey to Eluigwe",
+   "contents": "Kosi: front, side and back turnaround, six expressions",
+   "sections": "Characters",
+   "priority": "Essential"
+  },
+  {
+   "page": 4,
+   "project": "Journey to Eluigwe",
+   "contents": "Kettle, seashell bowl, gourd, stove, spoon",
+   "sections": "Worlds",
+   "priority": "Essential"
+  },
+  {
+   "page": 5,
+   "project": "Journey to Eluigwe",
+   "contents": "Villager: figure, silhouette, colourways, cloth, callouts",
+   "sections": "Characters, Worlds",
+   "priority": "Essential"
+  },
+  {
+   "page": 6,
+   "project": "Journey to Eluigwe",
+   "contents": "Three named textiles with meanings",
+   "sections": "Worlds",
+   "priority": "Essential"
+  },
+  {
+   "page": 7,
+   "project": "Journey to Eluigwe",
+   "contents": "Furniture, bronze ware, dagger, statue of Chukwu, sketches and notes",
+   "sections": "Worlds, Sketchbook",
+   "priority": "Essential"
+  },
+  {
+   "page": 8,
+   "project": "Journey to Eluigwe",
+   "contents": "Mackerel and herring studies",
+   "sections": "Worlds",
+   "priority": "Medium"
+  },
+  {
+   "page": 9,
+   "project": "Journey to Eluigwe",
+   "contents": "Two environment value paintings of the kingdom",
+   "sections": "Worlds",
+   "priority": "Essential"
+  },
+  {
+   "page": 10,
+   "project": "Backgrounds",
+   "contents": "Four backgrounds, one with Tatashe leaping",
+   "sections": "Gallery",
+   "priority": "High"
+  },
+  {
+   "page": 11,
+   "project": "Arcane fan art",
+   "contents": "Three scenes",
+   "sections": "Gallery, labelled as fan art",
+   "priority": "Low"
+  },
+  {
+   "page": 12,
+   "project": "Pineapple Detective Agency",
+   "contents": "Anana Pine Apple: three designs, four expressions",
+   "sections": "Characters",
+   "priority": "High"
+  },
+  {
+   "page": 13,
+   "project": "The Orunmila Codex",
+   "contents": "Two characters, ship control panel, temple, Orunmila",
+   "sections": "Worlds, Characters",
+   "priority": "Essential"
+  },
+  {
+   "page": 14,
+   "project": "The Orunmila Codex",
+   "contents": "Eight finished comic pages",
+   "sections": "Gallery",
+   "priority": "Essential"
+  },
+  {
+   "page": 15,
+   "project": "Art prints",
+   "contents": "Coral earring, Virgin & child",
+   "sections": "Already in the folder",
+   "priority": "Have"
+  },
+  {
+   "page": 16,
+   "project": "Tatashe",
+   "contents": "Weeping girl; five-character group image",
+   "sections": "Characters, Gallery",
+   "priority": "Group image: essential"
+  },
+  {
+   "page": 17,
+   "project": "Contact",
+   "contents": "Email and Instagram",
+   "sections": "Contact",
+   "priority": "Text only"
+  }
+ ]
+}

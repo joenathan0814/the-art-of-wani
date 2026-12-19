@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three ways to turn a page</title>
+<style>/*FONTS*/
+*{box-sizing:border-box}body{margin:0;background:#2B1030;color:#F4ECDA;font:1.0625rem/1.5 "Brygada 1918",serif;padding:clamp(20px,4vw,56px)}
+h1{font:400 clamp(2rem,5vw,3.8rem)/1 "Gasoek One";letter-spacing:-.015em;margin:0 0 16px}h2{font:700 1.4rem/1.2 "Brygada 1918";margin:18px 0 6px}p{max-width:62ch;margin:0 0 10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}.w{grid-column:1/-1}.v{height:clamp(280px,32vw,460px);position:relative;overflow:hidden;background:#3a1a40}.w .v{height:clamp(320px,52vw,740px)}.v>canvas{display:block;width:100%;height:100%}
+.bar{position:sticky;top:0;z-index:3;display:flex;gap:16px;align-items:center;background:#2B1030;padding:14px 0}input{flex:1;accent-color:#E8384F;height:44px}button{font:700 1rem "Brygada 1918";min-height:44px;width:92px;border:0;background:#F4ECDA;color:#1C0B14;cursor:pointer}:focus-visible{outline:3px solid #A78BFA;outline-offset:3px}
+.cs-book{position:absolute;inset:0;margin:auto;perspective:1500px;transform-style:preserve-3d}.cs-p{position:absolute;top:0;width:50%;height:100%;background-size:100% 100%}.cs-p.r{left:50%}.cs-p.l{left:0}.cs-sh{position:absolute;left:50%;top:0;width:50%;height:100%;background:#1c0510;transform-origin:0 0;opacity:0}
+.cs-s{position:absolute;top:0;transform-origin:0 50%;transform-style:preserve-3d}.cs-s>i{position:absolute;inset:0;backface-visibility:hidden}.cs-s>i::after{content:"";position:absolute;inset:0;background:#1c0510;opacity:var(--d,0)}.cs-s>i.b{transform:rotateY(180deg)}
+@media(max-width:760px){.g{grid-template-columns:1fr}}</style></head><body>
+<h1>Three ways to turn a page</h1><p>Same artwork, same moment of the turn. Drag the slider and watch the fore-edge, the shadow on the page beneath, and the reverse of the sheet.</p>
+<div class="bar"><button id="play" type="button">Play</button><input id="t" type="range" min="0" max="1" step=".001" value=".42" aria-label="Turn progress"></div>
+<div class="g">
+<section class="w"><div class="v" id="c"></div><h2>Simulated sheet, WebGL (chosen)</h2><p>The page is a strip of fixed-length segments hinged at the spine, so it bends without stretching. Shadow, gutter, thickness and light through the paper all come from that one shape.</p></section>
+<section><div class="v" id="a"></div><h2>Hinged strips, CSS 3D</h2><p>Crisp and simple, but faceted. Strips shade one at a time, seams show on faces, and nothing can fall on the page beneath except a flat dark layer.</p></section>
+<section><div class="v" id="b"></div><h2>Reflected fold, Canvas 2D</h2><p>The classic flipbook. Cheap and readable, but the paper is always flat with a hard crease. It folds; it never bends.</p></section>
+</div><script>/*SCRIPT*/</script></body></html>

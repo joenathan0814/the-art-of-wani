@@ -1,0 +1,71 @@
+[
+ {
+  "slug": "journey-to-eluigwe",
+  "title": "Journey to Eluigwe",
+  "line": "A kingdom where twins are forbidden, and the princess is one.",
+  "summary": "Visual development for a fantasy set in pre-colonial Igbo country: its people, cloth, kitchens and houses.",
+  "body": "Kosi is the thirteen-year-old princess of Ala-Eze, a mystical city where twins are forbidden. She lives in secret while her brother Eze lives as crown prince. Then Eze is cursed, and the two of them must travel to Eluigwe, the land of the gods.\n\nThe design work starts with how people live. Ala-Eze sits close to the ocean, so shells, coral and tide patterns run through its clothes, pots and earrings. Houses are mud-built and domed, with carved walls and thatched roofs. A forest full of nightmares marks the border.",
+  "roles": [
+   "Character design",
+   "Costume and textile design",
+   "Prop and furniture design",
+   "Environment studies"
+  ],
+  "credits": "",
+  "publisher": "",
+  "cover": "kosi-sheet",
+  "table": "#6C86AE",
+  "order": 1,
+  "published": true
+ },
+ {
+  "slug": "tatashe",
+  "title": "Tatashe",
+  "line": "A fantasy comic about the magic of food.",
+  "summary": "Cassandra’s own comic series, published by Comic Republic.",
+  "body": "Tatashe is curious, talkative and very hard to discourage. She crosses Almonia, a planet made of food, with a pet baby dragon, looking for the magic of food, the kingdom of Eden and the master she lost.\n\nCassandra created the series, writes it and colours it. The illustrations on this page are her own paintings of its characters.",
+  "roles": [
+   "Creator",
+   "Writer",
+   "Colourist"
+  ],
+  "credits": "Chapter 1, first released December 2018. Art and cover: Tobe Max Ezeogu. Colours: Cassandra Mark and Emmanuel Kayembe. Letters: Jedidah Orakpo, Eucharia Wanogho and Oz Ezeogu.",
+  "publisher": "Comic Republic",
+  "cover": "tatashe-sword",
+  "table": "#A78BFA",
+  "order": 2,
+  "published": true
+ },
+ {
+  "slug": "art-prints",
+  "title": "Art prints",
+  "line": "Two old masters, told again.",
+  "summary": "Famous European compositions, recast with coral, cowries and headwraps.",
+  "body": "The girl over her shoulder and the mother with her child are two of the most repeated pictures in Western painting. Here they wear coral and gold, and a masked figure joins the family.",
+  "roles": [
+   "Illustration"
+  ],
+  "credits": "",
+  "publisher": "",
+  "cover": "coral-earring",
+  "table": "#2F8F74",
+  "order": 3,
+  "published": true
+ },
+ {
+  "slug": "the-orunmila-codex",
+  "title": "The Orunmila Codex",
+  "line": "Ancient wisdom, gem-powered ships and one lost planet.",
+  "summary": "A personal comic published in the Carry On anthology by Etan Comics, 2025.",
+  "body": "In the year 9085 B29, Adaora and Tahir search for the Orunmila Codex, a relic that holds the secrets of the universe. The Lost Planet is the key to it, and they are not the only ones looking.",
+  "roles": [
+   "Comic creator"
+  ],
+  "credits": "",
+  "publisher": "Etan Comics",
+  "cover": "",
+  "table": "#4A1840",
+  "order": 4,
+  "published": false
+ }
+]

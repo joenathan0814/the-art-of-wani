@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Wani-Verse: page-turn prototype</title>
+<meta name="description" content="A comic book you scroll through, made from the artwork of Cassandra Mark.">
+<meta name="theme-color" content="#2B1030">
+<style>
+/*FONTS*/
+:root{--paper:#F4ECDA;--ink:#1C0B14;--straw:#E8384F;--plum:#4A1840;--ground:#2B1030;--step:115lvh}
+*{box-sizing:border-box}html{background:#2B1030;color:var(--paper);scrollbar-color:var(--paper) transparent}
+body{margin:0;font:400 1.0625rem/1.5 "Brygada 1918",Georgia,serif;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+::selection{background:var(--straw);color:var(--paper)}
+button,a{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--paper);outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+#stage,#hud,#hello{display:none}
+.book #stage{display:block;position:fixed;inset:0;height:100lvh;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
+.ready.book #stage{opacity:1}#stage.held{cursor:grabbing}#stage canvas{display:block;width:100%;height:100%}
+.book #hud{display:flex;position:fixed;z-index:2;inset:auto 0 0;padding:0 max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));align-items:center;gap:10px;pointer-events:none}
+#hud>*{pointer-events:auto}
+#hud button{min-height:44px;min-width:44px;border:0;background:var(--ink);color:var(--paper);padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:transform .16s cubic-bezier(.2,.7,.2,1),background-color .16s}
+#hud button:active{transform:scale(.96)}@media(hover:hover){#hud button:hover{background:#B31D36}}#hud button:disabled{opacity:.35;pointer-events:none}
+#hud svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square}
+#where{min-height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--ink)}#num{font-family:"Caveat Brush";font-size:1.2rem;font-variant-numeric:tabular-nums}.book:has(#contents:popover-open) #hello{opacity:0!important;visibility:hidden}#hud .sp{flex:1;pointer-events:none}
+#contents{position:fixed;inset:auto auto 76px 20px;margin:0;border:0;padding:14px 0;background:var(--paper);color:var(--ink);width:min(280px,calc(100vw - 40px));max-height:70vh;overflow:auto}
+#contents ol{list-style:none;margin:0;padding:0}#contents button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 20px;min-height:44px;cursor:pointer}
+#contents button:hover,#contents button:focus-visible{background:#e9dcc0}#contents button[aria-current]{font-weight:700;color:#B31D36}
+.book #hello{display:block;position:fixed;z-index:2;left:max(20px,4vw);top:50%;translate:0 -50%;max-width:min(27vw,370px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1);opacity:0;visibility:hidden}
+.ready.book[data-at=cover] #hello{opacity:1;visibility:visible}.book:not([data-at=cover]) #hello{transform:translateX(-24px)}
+#hello p{margin:0 0 22px;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.35;text-wrap:balance}
+#open,.mail{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none}
+#open:active{transform:scale(.97)}
+.book #mail{position:fixed;z-index:2;right:20px;bottom:76px;display:none}.ready.book[data-at=end] #mail{display:inline-flex}#mail{display:none}
+/* semantic copy: for screen readers in book mode, the whole experience in plain mode */
+.book main{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal}
+#track{display:none}.book #track{display:block}
+.plain main,html:not(.book) main{max-width:860px;margin:auto;padding:6vh 24px 12vh}
+main section{margin:0 0 14vh}main h1,main h2{font:400 clamp(2.4rem,8vw,5.2rem)/1 "Gasoek One",sans-serif;letter-spacing:-.015em;margin:0 0 .4em;text-wrap:balance}
+main p{max-width:60ch;font-size:1.2rem}main img{display:block;max-width:100%;height:auto;margin:1.6em 0 .6em}main figcaption{font:1.15rem "Caveat Brush"}main figure{margin:0}
+@media (max-aspect-ratio:95/100){.book #hello{display:none}.book{--step:88lvh}.book #mail{bottom:76px}#name{display:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><canvas></canvas></div>
+<div id="hello"><p>Scroll to open the book. Or take a page by the corner and turn it yourself.</p><button id="open" type="button">Open the book</button></div>
+<nav id="hud" aria-label="Book">
+  <button type="button" popovertarget="contents"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg>Contents</button>
+  <span class="sp"></span><span id="where"><span id="name" aria-live="polite"></span><span id="num"></span></span>
+  <button type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+  <button type="button" id="next" aria-label="Next page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+</nav>
+<div id="contents" popover><ol></ol></div>
+<a id="mail" class="mail" href="mailto:theartofwani@gmail.com">Email Cassandra</a>
+<main>
+<section><h1>Every world begins with a drawing.</h1><p>I draw characters. I build worlds. I tell stories.</p><figure><img data-art="masks" loading="lazy" alt="A woman in a pale robe kneels holding pink blossoms while many hands reach around her and three masks hang above, framed by crimson curtains and falling petals."></figure></section>
+<section><h2>Hi, I’m Cassandra.</h2><p>Mangaka, illustrator and visual development artist in Lekki, Nigeria. I create, write and colour comics. I design characters down to their shell earrings, and I build the kingdoms they come from.</p><figure><img data-art="coral" loading="lazy" alt="Portrait of a woman looking over her shoulder in a green headwrap, with fine lines across her face and red coral jewellery."><figcaption>The girl with the coral earring</figcaption></figure></section>
+<section><h2>Look at me.</h2><figure><img data-art="turban" loading="lazy" alt="Front-facing portrait of a woman in a red beaded turban with a gold jewel, gold earrings and a steady gaze."></figure></section>
+<section><h2>Kosi</h2><p>Thirteen. Princess of Ala-Eze, where twins are forbidden. So she lives in secret, while her brother Eze is crown prince. Then he is cursed.</p><figure><img data-art="kosi" loading="lazy" alt="Character sheet for Kosi: a full-length figure, a smiling close-up and a worried pencil sketch. She has big black hair with one cream streak and pale patches on her skin."><figcaption>Journey to Eluigwe</figcaption></figure></section>
+<section><h2>Tatashe</h2><figure><img data-art="sword" loading="lazy" alt="Tatashe crouches with a grin, red petal-shaped hair over her eyes, leaning on an ornate golden skull-hilted sword under a violet sky."></figure><figure><img data-art="weeping" loading="lazy" alt="A girl with long indigo hair cries with her eyes closed as hands reach for her face; one of her own hands is bone."></figure></section>
+<section><h2>The next world is yours.</h2><p>Comics, characters, covers and whole kingdoms. Tell me what you are making.</p><p><a href="mailto:theartofwani@gmail.com">theartofwani@gmail.com</a></p></section>
+</main>
+<div id="track" aria-hidden="true"></div>
+<noscript><style>#stage,#hud,#hello,#track{display:none!important}</style></noscript>
+<script>/*SCRIPT*/</script>
+</body></html>

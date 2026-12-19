@@ -1,0 +1,2 @@
+import { Room } from '@/components/site'; import { Cut } from '@/components/bits';
+export default function NotFound() { return <Room color="#2B1030"><div className="head"><Cut>This page was never drawn.</Cut><p>The link is wrong, or the picture has moved.</p></div><p className="ctas"><a className="btn" href="/work">See the work</a><a className="btn line" href="/">Back to the book</a></p></Room>; }

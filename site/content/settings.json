@@ -1,0 +1,40 @@
+{
+ "availability": "ask",
+ "availabilityNote": "",
+ "services": [
+  {
+   "name": "Comics",
+   "line": "Pages, short stories, and the writing that holds them together.",
+   "send": "Your script or idea, the page count and where it will be published.",
+   "example": "weeping-girl"
+  },
+  {
+   "name": "Character design",
+   "line": "People with a history: faces, hair, cloth, and what they carry.",
+   "send": "Who they are, what they want, and the world they live in.",
+   "example": "tatashe-sword"
+  },
+  {
+   "name": "Covers and posters",
+   "line": "One picture that makes somebody pick the thing up.",
+   "send": "The title, the format and size, and the feeling you want from across a room.",
+   "example": "silver-braids"
+  },
+  {
+   "name": "Visual development",
+   "line": "Costume, props, houses and landscape for a story world.",
+   "send": "Your treatment or pitch, the medium, and how much of the world already exists.",
+   "example": "kosi-sheet"
+  },
+  {
+   "name": "Illustration",
+   "line": "Portraits, prints and editorial pictures.",
+   "send": "What it is for, the size, and any reference you love.",
+   "example": "red-turban"
+  }
+ ],
+ "email": "theartofwani@gmail.com",
+ "instagram": "https://www.instagram.com/theart.of.wani",
+ "x": "https://x.com/casslives",
+ "linktree": "https://linktr.ee/TheArtOfCassandraMark"
+}

@@ -1,0 +1,2 @@
+import { redirect } from 'next/navigation'; import { signedIn } from '@/lib/auth'; import { keys } from '@/lib/password'; import { Login } from '@/components/StudioForm';
+export default async function Page() { if (await signedIn()) redirect('/studio'); return <main className="door"><img src="/seal.png" width="138" height="190" alt="The Art of Wani" /><h1>Studio</h1>{(await keys()) ? <Login /> : <p>No password has been set. On the computer that runs the site, run <code>npm run studio:password</code>, then reload this page.</p>}</main>; }

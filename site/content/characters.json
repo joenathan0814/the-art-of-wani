@@ -1,0 +1,255 @@
+[
+ {
+  "slug": "kosi",
+  "name": "Kosi",
+  "project": "journey-to-eluigwe",
+  "line": "Thirteen. Secret twin. Princess.",
+  "bio": "Her city forbids twins, so she has spent her life hidden while her brother wears the crown. One cream lock, one pale cheek and a gap in her teeth: everything about her is hard to hide.",
+  "facts": [
+   {
+    "k": "Age",
+    "v": "13"
+   },
+   {
+    "k": "Home",
+    "v": "Ala-Eze"
+   },
+   {
+    "k": "Brother",
+    "v": "Eze, crown prince"
+   },
+   {
+    "k": "Going to",
+    "v": "Eluigwe, land of the gods"
+   }
+  ],
+  "views": [
+   {
+    "label": "Full figure",
+    "kind": "Pose",
+    "media": {
+     "base": "kosi-figure",
+     "w": 400,
+     "h": 890,
+     "sizes": [
+      400
+     ]
+    }
+   },
+   {
+    "label": "Smiling",
+    "kind": "Expression",
+    "media": {
+     "base": "kosi-smile",
+     "w": 463,
+     "h": 482,
+     "sizes": [
+      463
+     ]
+    }
+   },
+   {
+    "label": "Worried",
+    "kind": "Pencil",
+    "media": {
+     "base": "kosi-worry",
+     "w": 404,
+     "h": 384,
+     "sizes": [
+      404
+     ]
+    }
+   }
+  ],
+  "palette": [
+   {
+    "name": "Hair",
+    "hex": "#161315"
+   },
+   {
+    "name": "Lock",
+    "hex": "#f2e1c7"
+   },
+   {
+    "name": "Skin",
+    "hex": "#c2795e"
+   },
+   {
+    "name": "Cloth",
+    "hex": "#607890"
+   },
+   {
+    "name": "Coral",
+    "hex": "#b6364b"
+   },
+   {
+    "name": "Leaf",
+    "hex": "#5ba672"
+   }
+  ],
+  "pair": {
+   "before": {
+    "base": "kosi-pair-pencil",
+    "w": 455,
+    "h": 477,
+    "sizes": [
+     455
+    ]
+   },
+   "after": {
+    "base": "kosi-pair-colour",
+    "w": 455,
+    "h": 477,
+    "sizes": [
+     455
+    ]
+   },
+   "note": "Two drawings from the same sheet, lined up on the nose. Pencil Kosi is worried. Painted Kosi has not heard the news yet."
+  },
+  "order": 1,
+  "published": true
+ },
+ {
+  "slug": "tatashe",
+  "name": "Tatashe",
+  "project": "tatashe",
+  "line": "She will talk to anyone, including the sword.",
+  "bio": "Curious, selfless and cheerful past the point of good sense. She is looking for her lost master and the magic of food. Her name is the Yoruba word for a red pepper, and her hair makes the same point.",
+  "facts": [
+   {
+    "k": "Home",
+    "v": "Almonia"
+   },
+   {
+    "k": "Travels with",
+    "v": "A baby dragon"
+   },
+   {
+    "k": "Looking for",
+    "v": "The kingdom of Eden"
+   }
+  ],
+  "views": [
+   {
+    "label": "With the skull sword",
+    "kind": "Painting",
+    "media": {
+     "base": "tatashe-sword",
+     "w": 1080,
+     "h": 1080,
+     "sizes": [
+      480,
+      960,
+      1080
+     ]
+    }
+   }
+  ],
+  "palette": [
+   {
+    "name": "Hair",
+    "hex": "#fe4662"
+   },
+   {
+    "name": "Jacket",
+    "hex": "#ce9f49"
+   },
+   {
+    "name": "Cloth",
+    "hex": "#98dcfe"
+   },
+   {
+    "name": "Gold",
+    "hex": "#faf796"
+   },
+   {
+    "name": "Sky",
+    "hex": "#cfbdf1"
+   },
+   {
+    "name": "Cape",
+    "hex": "#5f2420"
+   }
+  ],
+  "order": 2,
+  "published": true
+ },
+ {
+  "slug": "four-hairstyles",
+  "name": "One face, four ways",
+  "project": "",
+  "line": "Change the hair and you change the person.",
+  "bio": "A study in how much character lives above the eyebrows. The face never moves. Everything you think about her does.",
+  "facts": [],
+  "views": [
+   {
+    "label": "Short locs",
+    "kind": "Hair",
+    "media": {
+     "base": "hair-locs",
+     "w": 540,
+     "h": 630,
+     "sizes": [
+      480,
+      540
+     ]
+    }
+   },
+   {
+    "label": "Long beaded braids",
+    "kind": "Hair",
+    "media": {
+     "base": "hair-braids",
+     "w": 540,
+     "h": 630,
+     "sizes": [
+      480,
+      540
+     ]
+    }
+   },
+   {
+    "label": "Gold-laced buns",
+    "kind": "Hair",
+    "media": {
+     "base": "hair-buns",
+     "w": 540,
+     "h": 630,
+     "sizes": [
+      480,
+      540
+     ]
+    }
+   },
+   {
+    "label": "Wrapped dreadlocks",
+    "kind": "Hair",
+    "media": {
+     "base": "hair-wrap",
+     "w": 540,
+     "h": 630,
+     "sizes": [
+      480,
+      540
+     ]
+    }
+   }
+  ],
+  "palette": [
+   {
+    "name": "Skin",
+    "hex": "#b36b53"
+   },
+   {
+    "name": "Hair",
+    "hex": "#3d2a2a"
+   },
+   {
+    "name": "Gold",
+    "hex": "#faca80"
+   }
+  ],
+  "order": 3,
+  "published": true
+ }
+]

@@ -1,0 +1,22 @@
+@font-face{font-family:"Gasoek One";src:url(fonts/gasoek-one-latin-400-normal.woff2)}
+@font-face{font-family:"Brygada 1918";src:url(fonts/brygada-1918-latin-400-normal.woff2)}
+@font-face{font-family:"Brygada 1918";font-style:italic;src:url(fonts/brygada-1918-latin-400-italic.woff2)}
+@font-face{font-family:"Brygada 1918";font-weight:700;src:url(fonts/brygada-1918-latin-700-normal.woff2)}
+@font-face{font-family:"Caveat Brush";src:url(fonts/caveat-brush-latin-400-normal.woff2)}
+:root{--paper:#F4ECDA;--ink:#1C0B14;--straw:#E8384F;--deep:#B31D36;--night:#2B1030;--rule:#cdbf9f;--gut:clamp(20px,5vw,80px)}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);scrollbar-color:var(--deep) var(--paper)}body{margin:0;font:400 1.125rem/1.6 "Brygada 1918",Georgia,serif;overflow-wrap:break-word}
+::selection{background:var(--straw);color:var(--paper)}:focus-visible{outline:3px solid var(--deep);outline-offset:3px}a{color:var(--deep);text-underline-offset:.2em}
+header{background:var(--night);color:var(--paper);padding:clamp(48px,9vw,128px) var(--gut) clamp(36px,6vw,80px)}header a{color:inherit}
+h1,h2{font-family:"Gasoek One",sans-serif;font-weight:400;letter-spacing:-.015em;line-height:1.02;text-wrap:balance;margin:0}h1{font-size:clamp(2.7rem,8.5vw,6rem)}h2{font-size:clamp(1.9rem,4.4vw,3.2rem);margin-bottom:.55em}
+h3{font-size:1.3rem;line-height:1.3;margin:2em 0 .35em}h3 i{font-weight:400}.lead{font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.45;max-width:44ch;margin:1.2em 0 0}
+main>section{padding:clamp(48px,7vw,104px) var(--gut) 0}main>section:last-child{padding-bottom:120px}p,ol,main ul:not([class]){max-width:68ch}p{margin:0 0 1em}li{margin-bottom:.5em}img{display:block;max-width:100%;height:auto}
+.flag{background:var(--deep);color:var(--paper);margin:clamp(40px,6vw,80px) var(--gut) 0;padding:clamp(28px,4vw,56px)!important}
+.row{display:grid;grid-template-columns:minmax(170px,1fr) 4fr;gap:28px;padding:22px 0;border-top:1px solid var(--rule)}.row h3{margin:0}.row p{margin:0;font-size:1rem}.strip{display:flex;flex-wrap:wrap;gap:10px}.strip img{height:150px;width:auto}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}.filter button{font:inherit;font-size:1rem;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:inherit;cursor:pointer}.filter button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:52px 32px}.cards li{margin:0}.cards li[hidden]{display:none}.cards img{height:340px;width:auto;max-width:100%;object-fit:contain;object-position:left bottom}.cards h3{margin:14px 0 0}.cards p{font-size:1rem;margin:.3em 0 .7em;line-height:1.5}.cards .st{font:1.2rem "Caveat Brush";color:var(--deep)}.cards .ready .st{color:#1d6650}.hold img{opacity:.55}
+dl{display:grid;grid-template-columns:4.6em 1fr;gap:4px 10px;margin:0;font-size:.95rem;line-height:1.4}dt{color:#6b5548}dd{margin:0;min-width:0}
+.scroll{overflow-x:auto;margin-bottom:1em}table{border-collapse:collapse;min-width:720px;width:100%;font-size:1rem;line-height:1.4}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}td{font-variant-numeric:tabular-nums}
+figure{margin:0 0 28px}figcaption{font:1.2rem/1.3 "Caveat Brush";margin-top:10px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px 48px;align-items:start}.two>*{min-width:0}
+.sw{display:grid;grid-template-columns:repeat(12,1fr);margin:0 calc(var(--gut)*-1) 24px}.sw div{min-height:170px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:1rem;line-height:1.3;min-width:0}.sw b{font-size:1.1rem}
+.spec{border-top:1px solid var(--rule);padding:24px 0}.spec p{font-size:1rem;margin:.6em 0 0}.d{font:clamp(2.4rem,7.5vw,5.8rem)/1 "Gasoek One"}.b{font-size:1.6rem;line-height:1.4;max-width:40ch}.h{font:2.2rem/1.1 "Caveat Brush"}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:12px}.strip img{height:110px}.sw{grid-template-columns:1fr 1fr}.sw div{grid-column:auto!important;min-height:120px}}
