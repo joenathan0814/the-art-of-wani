@@ -1,4 +1,4 @@
-import { Book } from './book.js';
+import { Book } from './book.js'; import * as pencil from '../pencil.js'; import * as sound from '../sound.js';
 import { loadAssets, features, spreads, spreadStops, singleSheets, singleStops } from './pages.js';
 
 const $ = (s) => document.querySelector(s), root = document.documentElement;
@@ -16,7 +16,7 @@ export async function start(sources, feats) {
   probe.getExtension('WEBGL_lose_context')?.loseContext();
   reduce.addEventListener('change', () => location.reload());
   const seen = sessionStorage.getItem('wani-printed') || /^#page-/.test(location.hash) || scrollY > 40;
-  let ink = seen ? 1 : 0, inkRate = 1 / 2.9;
+  let ink = seen ? 1 : 0, inkRate = 1 / 2.9, begun = !!seen, seed = null;
 
   root.classList.add('book');
   // Keyboard users travel by the contents list and doorways; the hidden copy stays readable but out of the tab order.
@@ -36,7 +36,7 @@ export async function start(sources, feats) {
     try { book = new Book(cv, { sheets: single ? singleSheets : spreads, grounds: (single ? [...singleStops, singleStops.at(-1)] : spreadStops).map((s) => s[1]), single, aspect: single ? 0.64 : 0.7, dprCap: single ? 2 : 2, margins: single ? [0.06, 0.06] : [0.07, 0.095], rise: single ? 0 : 0.034, foot: single ? 152 : 0 }); }
     catch (e) { console.error(e); return plain('webgl error'); }
     cv.addEventListener('webglcontextlost', (e) => { if (cv.isConnected) { e.preventDefault(); plain('context lost'); } });
-    last = single ? singleSheets.length - 1 : spreads.length; stops = stopsNow; book.ink = ink; book.waiting = true; book.rehearse(); book.waiting = waiting;
+    last = single ? singleSheets.length - 1 : spreads.length; stops = stopsNow; if (seed) book.seed(seed); book.ink = ink; book.waiting = true; book.rehearse(); book.waiting = waiting;
     track.style.height = `calc(${last} * var(--step) + 100lvh)`;
     nav.innerHTML = ''; names.forEach((n, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => { $('#contents').hidePopover?.(); go(i, Math.abs(i - at()) < 4); }; li.append(b); nav.append(li); });
     shown = -1;
@@ -67,14 +67,16 @@ export async function start(sources, feats) {
     ov += (clamp((Math.abs(vel) - 2.4) / 9) - ov) * (1 - Math.exp(-dt * 10));
     book.peek += (peekGoal - book.peek) * (1 - Math.exp(-dt * 9));
     for (const q of [0, 1]) book.look[q] += (lookGoal[q] - book.look[q]) * (1 - Math.exp(-dt * 4));
-    if (ink < 1) { ink = Math.min(1, ink + dt * inkRate); book.ink = ink < 1 ? ink : 1; if (ink === 1) { sessionStorage.setItem('wani-printed', '1'); root.classList.remove('printing'); } }
-    const still = ink === 1 && Math.abs(goal - p) < 4e-4 && Math.abs(vel) < 4e-3 && idle && settle > 0.995 && Math.abs(peekGoal - book.peek) < 0.004 && Math.hypot(lookGoal[0] - book.look[0], lookGoal[1] - book.look[1]) < 0.004;
+    if (ink < 1 && begun) { ink = Math.min(1, ink + dt * inkRate); book.ink = ink < 1 ? ink : 1; if (ink === 1) { sessionStorage.setItem('wani-printed', '1'); root.classList.remove('printing'); } }
+    const still = (ink === 1 || !begun) && Math.abs(goal - p) < 4e-4 && Math.abs(vel) < 4e-3 && idle && settle > 0.995 && Math.abs(peekGoal - book.peek) < 0.004 && Math.hypot(lookGoal[0] - book.look[0], lookGoal[1] - book.look[1]) < 0.004;
     if (still) { p = Math.round(p); vel = 0; ov = 0; aim = null; }
     tune(dt, still);
     book.update(p, ov); book.render();
+    const leaf = dir > 0 ? Math.floor(p + 0.82) : Math.ceil(p - 0.82); if (leaf !== heard) { if (heard !== null && Math.abs(vel) > 0.1) sound.page(Math.abs(vel)); heard = leaf; }
     const s = at(); if (s !== shown) { shown = s; num.textContent = `${s + 1}/${last + 1}`; name.textContent = stops[s][0]; const d = stops[s][2]; door.hidden = !d; if (d) { door.href = d[0]; door.querySelector('span').textContent = d[1]; } if (ready) History.prototype.replaceState.call(history, history.state, '', s ? `#page-${s + 1}` : location.pathname); [...nav.querySelectorAll('button')].forEach((b, i) => b.toggleAttribute('aria-current', i === s)); $('#prev').disabled = s === 0; $('#next').disabled = s === last; const where = s === 0 ? 'cover' : s === last ? 'end' : 'mid'; if (root.dataset.at !== where) root.dataset.at = where; }
     if (!still) wake(); else idlePrepare();
   }
+  let heard = null;
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
   const idlePrepare = () => (window.requestIdleCallback || ((f) => setTimeout(f, 60)))(() => { if (raf || waiting) return; const more = book.prepare(1); if (more) { const b = book; b.landed().then(() => b === book && idlePrepare()); } });
   // If this device cannot hold its frame rate, soften only the moving frames; a page at rest is always full resolution.
@@ -90,9 +92,21 @@ export async function start(sources, feats) {
   let peekGoal = 0; const lookGoal = [0, 0];
   build(); if (!book) return;
   const h = location.hash.match(/^#page-(\d+)$/); if (h) { go(+h[1] - 1, false); p = clamp(+h[1] - 1, 0, last); }
-  const hurry = () => { if (ink < 1) { inkRate = 3.2; wake(); } };
+  // The first page is blank until somebody draws on it. Their line is where the ink starts.
+  const blank = $('#blank'), pad = $('#blank canvas'); let ends = null, idleDraw = 0;
+  const begin = (lines, rate) => { if (begun) return; begun = true; clearTimeout(idleDraw); ends?.(); seed = pencil.spread(lines); book.seed(seed); if (rate) inkRate = rate; root.classList.remove('drawing'); root.classList.add('printing'); wake(); };
+  const lineOf = (t) => [0.10 + 0.50 * t + 0.075 * Math.sin(t * 17), 0.60 - 0.10 * t + 0.075 * Math.cos(t * 17), 0.003 + 0.003 * Math.abs(Math.sin(t * 17 + 0.6))];
+  const own = Array.from({ length: 60 }, (_, i) => lineOf(i / 59));
+  if (!begun) {
+    const c = pad.getContext('2d'); let f, k; const place = () => [0.008 * f.h, 0, f.h];
+    const lay = () => { f = book.cover(); k = Math.min(2, devicePixelRatio || 1); for (const [n, v] of [['--cx', f.x], ['--cy', f.y], ['--cw', f.w], ['--ch', f.h]]) root.style.setProperty(n, `${v}px`); pad.width = f.w * k; pad.height = f.h * k; c.scale(k, k); c.fillStyle = '#1C0B14'; };
+    lay(); addEventListener('resize', () => { if (!begun) setTimeout(lay, 140); }); root.classList.add('drawing');
+    ends = pencil.brush(pad, place, { down() { clearTimeout(idleDraw); blank.classList.add('inked'); }, move(a, b, v) { pencil.ink(c, a, b, place()); sound.scratch(v); }, up(l) { if (l.length < 2) l.push([l[0][0] + 0.004, l[0][1], 0.006]); pencil.keep([l]); begin([l]); } });
+    idleDraw = setTimeout(() => { blank.classList.add('inked'); let i = 1; const t = setInterval(() => { if (begun) return clearInterval(t); pencil.ink(c, own[i - 1], own[i], place()); if (++i === own.length) { clearInterval(t); begin([own]); } }, 16); }, 7000);
+    $('#skip').onclick = () => begin([own], 3.2);
+  }
+  const hurry = (e) => { if (ink < 1) { if (!begun) { if (e.type === 'pointerdown' || e.type === 'touchstart' || e.key === 'Tab' || blank.contains(e.target) && e.type === 'keydown') return; begin([own]); } inkRate = 3.2; wake(); } };
   for (const ev of ['wheel', 'keydown', 'pointerdown', 'touchstart']) addEventListener(ev, hurry, { passive: true });
-  if (ink < 1) root.classList.add('printing');
   ready = true; addEventListener('scroll', wake, { passive: true });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const s = at(); if (innerWidth / innerHeight < 0.95 !== single) { build(); p = 0; go(0, false); } else { book.resize(); if (Math.abs(raw() - s) > 0.4) go(s, false); } wake(); }, 120); });
   addEventListener('keydown', (e) => {
@@ -120,6 +134,10 @@ export async function start(sources, feats) {
   };
   addEventListener('pointerup', release); addEventListener('pointercancel', release);
 
+  // "Go inside": the camera drops towards the hole in the mask, and the next page picks up from there.
+  addEventListener('pageswap', (e) => { if (root.classList.contains('diving')) e.viewTransition?.skipTransition(); }); addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('diving'); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href="/inside"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || p > 0.02 || ink < 1) return; e.preventDefault(); const f = book.cover(); root.style.setProperty('--dx', `${f.x + f.w * 0.385}px`); root.style.setProperty('--dy', `${f.y + f.h * 0.285}px`); root.classList.add('diving'); setTimeout(() => (location.href = a.href), 620); });
+  sound.button($('#sound'));
   root.classList.add('ready');
   rest?.then(() => { waiting = book.waiting = false; wake(); idlePrepare(); }, () => plain('assets'));
   window.__book = { get book() { return book; }, go, show(v, o = 0) { cancelAnimationFrame(raf); raf = 1; book.update(v, o); book.render(); }, get p() { return p; }, get last() { return last; }, free() { raf = 0; wake(); } };

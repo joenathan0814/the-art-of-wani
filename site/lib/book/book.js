@@ -21,7 +21,7 @@ void main(){ vUv=uv; vN=normal; vShade=shade; gl_Position=projectionMatrix*model
 
 const PAGE_FS = /* glsl */ `
 precision highp float;
-uniform sampler2D tFront, tBack; uniform vec3 uLight, uEdge; uniform float uGloss, uThin, uInk;
+uniform sampler2D tFront, tBack, tSeed; uniform vec3 uLight, uEdge; uniform float uGloss, uThin, uInk;
 varying vec2 vUv; varying vec3 vN; varying vec3 vShade;
 void main(){
   vec3 n = normalize(vN);
@@ -31,7 +31,7 @@ void main(){
   else if (vShade.z < 1.5) { col = texture2D(tBack, m).rgb; if (uThin > .5) behind = texture2D(tFront, vUv).rgb; }
   else col = uEdge;
   if (uInk < .999 && vShade.z < .5) {
-    vec2 px = vec2(.0030, .0021), dn = vec2(0., 1. - vUv.y);
+    vec2 px = vec2(.0030, .0021), dn = vec2(0., texture2D(tSeed, vUv).r); // how far this spot is from the visitor's line
     vec3 lw = vec3(.3, .59, .11);
     float gx = dot(texture2D(tFront, vUv + vec2(px.x, 0.)).rgb - texture2D(tFront, vUv - vec2(px.x, 0.)).rgb, lw);
     float gy = dot(texture2D(tFront, vUv + vec2(0., px.y)).rgb - texture2D(tFront, vUv - vec2(0., px.y)).rgb, lw);
@@ -125,13 +125,14 @@ class Sheet {
       uv: { size: 2, data: uv }, shade: { size: 3, data: this.shade, usage: gl.DYNAMIC_DRAW }, index: { data: new Uint16Array(idx) },
     });
     // One compiled shader serves every sheet; each sheet hands over its own values just before it is drawn.
-    this.program = { uniforms: { tFront: { value: opts.blank }, tBack: { value: opts.blank }, uLight: { value: L }, uEdge: { value: opts.board ? opts.boardEdge : hex('#efe4cd') }, uGloss: { value: opts.board ? 0.2 : 0.085 }, uThin: { value: opts.board ? 0 : 1 }, uInk: { value: 1 } } };
+    this.program = { uniforms: { tFront: { value: opts.blank }, tBack: { value: opts.blank }, uLight: { value: L }, uEdge: { value: opts.board ? opts.boardEdge : hex('#efe4cd') }, uGloss: { value: opts.board ? 0.2 : 0.085 }, uThin: { value: opts.board ? 0 : 1 }, uInk: { value: 1 }, tSeed: { value: opts.blank } } };
     const own = this.program.uniforms, shared = (opts.shader.it ??= new Program(gl, { vertex: PAGE_VS, fragment: PAGE_FS, cullFace: gl.BACK, uniforms: Object.fromEntries(Object.keys(own).map((k) => [k, { value: own[k].value }])) }));
     this.mesh = new Mesh(gl, { geometry: this.geo, program: shared, frustumCulled: false });
     this.mesh.onBeforeRender(() => { for (const k in own) shared.uniforms[k].value = own[k].value; });
   }
 
-  root(t) { return t < 0.5 ? this.zR : lerp(this.zR, this.zL, ss(0.5, 1, t)); }
+  root(t) { if (this.board && this.i) return lerp(this.zR, this.zL, ss(0.3, 0.56, t)); // the back cover climbs over the whole block before it falls
+    return t < 0.5 ? this.zR : lerp(this.zR, this.zL, ss(0.5, 1, t)); }
 
   bend(t) {
     if (t === this.t) return false;
@@ -306,7 +307,7 @@ export class Book {
     for (const s of this.sheets) {
       let t = clamp((p - s.i + ov) / (1 + 2 * ov));
       if (s.i === Math.round(p) && Math.abs(p - Math.round(p)) < 0.02 && !s.board) t = Math.max(t, this.peek * 0.14);
-      if (s.i === 0 && p < 0.02) t = Math.max(t, this.peek * 0.07);
+      if (s.i === 0 && p < 0.02) t = Math.max(t, this.peek * 0.17);
       if (t < 1e-4) t = 0; if (t > 1 - 1e-4) t = 1;
       s.goal = t; if (t > 0 && t < 1) flying.push(s);
     }
@@ -317,6 +318,8 @@ export class Book {
       if (!s.mesh.visible) continue;
       this.load(s); s.bend(s.goal); s.program.uniforms.uThin.value = !s.board && s.goal > 0 && s.goal < 1 ? 1 : 0;
     }
+    // A shut cover presses its neighbour flat; the paper springs up only as the board clears it.
+    for (const [s, t] of [[this.sheets[1], this.sheets[0].goal], [this.sheets[n - 2], 1 - this.sheets[n - 1].goal]]) s.mesh.scale.z = lerp(0.1, 1, ss(0.12, 0.34, t));
     right && right.shadeFrom(flying[flying.length - 1]);
     left && left.shadeFrom(flying[0]);
     if (n > 1 && right && flying.length) this.sheets[n - 1] !== right && this.sheets[n - 1].shadeFrom(null);
@@ -354,6 +357,9 @@ export class Book {
     const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
     return new Promise((r) => { const look = () => { const s = gl.isContextLost() ? gl.CONDITION_SATISFIED : gl.clientWaitSync(f, 0, 0); if (s === gl.TIMEOUT_EXPIRED) setTimeout(look, 12); else { gl.deleteSync(f); r(); } }; setTimeout(look, 4); });
   }
+  seed(field) { const gl = this.gl; this.sheets[0].program.uniforms.tSeed.value = new Texture(gl, { ...field, generateMipmaps: false, minFilter: gl.LINEAR, magFilter: gl.LINEAR, flipY: false }); }
+  /** Where the closed cover lies on screen, in css pixels. */
+  cover() { const s = this.unit, h = 1.032 * s, w = (this.aspect + 0.016) * s; return { x: this.vw / 2 - (this.aspect / 2) * s, y: this.vh / 2 - (0.516 - this.rise) * s, w, h }; }
   set ink(v) { this.sheets[0].program.uniforms.uInk.value = v; }
   render() {
     // nearest first, so the depth test discards what the top page hides

@@ -41,6 +41,14 @@ Use HTTPS. Briefs arrive in the studio inbox only; no email is sent.
 
 `public/share.jpg` is the card shown when the site is shared. Each artwork, project, character and journal entry gets its own card from `/card/...`, made from its picture. Previews only appear once the site is on a public address, because X and WhatsApp fetch the picture themselves. Both remember old cards for a while after a change.
 
+## The opening and the journey
+
+- **First visit:** the cover is blank until the visitor draws a line; the ink spreads from it. Left alone for 7 seconds, the book draws its own. It shows once per browser session.
+- **`/inside`:** eight pictures, each one inside the last. The route, the openings and the table colours are in `lib/inside/worlds.js`. A picture hidden in the studio drops out by itself.
+- **Paper layers:** `public/inside/*.png` are cut-out masks only; the pictures themselves are never altered. A new picture needs a mask, made with `scripts/cut-layers.py` (Python with OpenCV).
+- **The visitor's drawing** stays in their own browser. Nothing is uploaded.
+- **Sound:** pencil on paper and a page turning, nothing else, off until switched on (`lib/sound.js`).
+
 ## What is fixed and what is editable
 
 The book's "Two paintings" spread shows the first two artworks marked "Show in the book". The other book pages, and the text on the About and Worlds pages, are composed by hand in code.

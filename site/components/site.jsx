@@ -1,5 +1,5 @@
 import { settings } from '@/lib/store'; import { table, isDark } from '@/lib/look';
-export const ROOMS = [['/work', 'Work'], ['/characters', 'Characters'], ['/worlds', 'Worlds'], ['/sketchbook', 'Sketchbook'], ['/journal', 'Journal'], ['/about', 'About'], ['/hire', 'Hire me']];
+export const ROOMS = [['/inside', 'Go inside'], ['/work', 'Work'], ['/characters', 'Characters'], ['/worlds', 'Worlds'], ['/sketchbook', 'Sketchbook'], ['/journal', 'Journal'], ['/about', 'About'], ['/hire', 'Hire me']];
 /** Every room is a coloured table with paper on it. */
 export async function Room({ at, color, children, className = '' }) {
   const s = await settings(); const links = () => ROOMS.map(([h, n]) => <a key={h} href={h} aria-current={at === h ? 'page' : undefined}>{n}</a>);
